@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Profile - The Ciu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe4e9, #f8f9fa, #fff0f3);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            color: #ff6b81 !important;
+            font-weight: bold;
+        }
+
+        /* Card glass */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Avatar */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b81, #ff8fa3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            color: white;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        /* Button */
+        .btn-pink {
+            background: linear-gradient(135deg, #ff6b81, #ff8fa3);
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .btn-pink:hover {
+            background: #ff4757;
+            transform: scale(1.05);
+        }
+
+        /* Orders */
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .bg-custom {
+            background: linear-gradient(to right, #ffffff, #f8f9fa);
+        }
+
+        .navbar-brand {
+            color: #ff6b81 !important;
+            font-weight: bold;
+        }
+
+        .navbar .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+        }
+
+        .navbar .nav-link:hover {
+            color: #ff6b81 !important;
+        }
+
+        .navbar .dropdown-menu {
+            border-radius: 10px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-custom sticky-top shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a class="navbar-brand fw-bold text-uppercase" href="#">
+                <i class="bi bi-bag-heart-fill me-2"></i>The Ciu
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+                <!-- Menu trái -->
+                <ul class="navbar-nav me-3 mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link fw-semibold dropdown-toggle" href="#" id="moreMenu" role="button"
+                            data-bs-toggle="dropdown">
+                            See more
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shirt.html">Shirt</a></li>
+                            <li><a class="dropdown-item" href="dress.html">Dress</a></li>
+                            <li><a class="dropdown-item" href="pants.html">Pants</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="shoppingcart.html">Shopping cart</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#" onclick="showContact()">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Thanh tìm kiếm ở giữa -->
+                <form class="d-flex flex-grow-1 mx-3" role="search" style="max-width: 500px;">
+                    <input class="form-control form-control-sm" type="search" id="searchInput" placeholder="Search"
+                        oninput="filterProducts()">
+                </form>
+
+                <!-- Khu vực người dùng -->
+                <ul class="navbar-nav align-items-center" id="userArea">
+                    <!-- nội dung sẽ được JS cập nhật -->
+                </ul>
+
+
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div class="container py-5">
+        <div class="row g-4">
+
+            <!-- Profile -->
+            <div class="col-md-4">
+                <div class="glass-card text-center">
+                    <div class="avatar mb-3">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <h5 id="usernameDisplay"></h5>
+                    <p class="text-muted" id="emailDisplay"></p>
+
+                    <button class="btn btn-pink w-100 mt-3" onclick="enableEdit()">
+                        ✏ Edit Profile
+                    </button>
+
+                    <button class="btn btn-outline-danger w-100 mt-2" onclick="logout()">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Info + Orders -->
+            <div class="col-md-8">
+
+                <!-- Info -->
+                <div class="glass-card mb-4">
+                    <h4>Profile Information</h4>
+
+                    <form onsubmit="saveProfile(event)">
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" id="emailInput" class="form-control" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Username</label>
+                            <input type="text" id="usernameInput" class="form-control" disabled>
+                        </div>
+
+                        <button class="btn btn-pink" id="saveBtn" style="display:none;">
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Orders -->
+                <div class="glass-card">
+                    <h4>Your Orders</h4>
+                    <div id="orderList"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = localStorage.getItem("currentUser");
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (!currentUser) {
+            alert("Bạn chưa đăng nhập!");
+            window.location.href = "index.html";
+        }
+
+        function loadProfile() {
+            const user = users.find(u => u.username === currentUser);
+
+            document.getElementById("usernameDisplay").innerText = user.username;
+            document.getElementById("emailDisplay").innerText = user.email;
+
+            document.getElementById("usernameInput").value = user.username;
+            document.getElementById("emailInput").value = user.email;
+        }
+
+        function enableEdit() {
+            document.getElementById("emailInput").disabled = false;
+            document.getElementById("usernameInput").disabled = false;
+            document.getElementById("saveBtn").style.display = "block";
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+
+            const newEmail = document.getElementById("emailInput").value;
+            const newUsername = document.getElementById("usernameInput").value;
+
+            let index = users.findIndex(u => u.username === currentUser);
+
+            users[index].email = newEmail;
+            users[index].username = newUsername;
+
+            localStorage.setItem("users", JSON.stringify(users));
+            localStorage.setItem("currentUser", newUsername);
+
+            alert("Cập nhật thành công!");
+            location.reload();
+        }
+
+        function loadOrders() {
+            const list = document.getElementById("orderList");
+
+            const historyAll = JSON.parse(localStorage.getItem("purchaseHistory")) || {};
+            const userHistory = historyAll[currentUser] || [];
+
+            if (userHistory.length === 0) {
+                list.innerHTML = "<p class='text-muted'>No orders yet</p>";
+                return;
+            }
+
+            list.innerHTML = "";
+
+            userHistory.slice(-5).reverse().forEach(item => {
+
+                const stars = item.rating ? "⭐".repeat(item.rating) : "";
+
+                list.innerHTML += `
+            <div class="order-card d-flex align-items-center gap-3">
+                
+                <!-- ẢNH -->
+                <img src="${item.image}" 
+                     style="width:70px;height:70px;object-fit:cover;border-radius:10px">
+
+                <!-- INFO -->
+                <div class="flex-grow-1">
+                    <strong>${item.name}</strong><br>
+                    <small>${item.quantity} x $${item.price}</small><br>
+                    <small class="text-muted">${item.time}</small><br>
+                    <small>${stars}</small>
+                </div>
+
+                <!-- TOTAL -->
+                <div class="text-end">
+                    <strong>$${item.total}</strong>
+                </div>
+
+            </div>
+        `;
+            });
+        }
+
+
+
+        function logout() {
+            localStorage.removeItem("currentUser");
+            window.location.href = "index.html";
+        }
+
+        function showContact() {
+            const contactModal = new bootstrap.Modal(document.getElementById('contactModal'));
+            contactModal.show();
+        }
+
+        function updateNavbar() {
+            const area = document.getElementById("userArea");
+
+            if (currentUser) {
+                area.innerHTML = `
+                <!-- Icon Profile -->
+                <li class="nav-item me-2">
+
+                     <a class="nav-link" href="myprofile.html" title="My Profile">
+                        <i class="bi bi-person-circle fs-5"></i>
+                     </a>
+                </li>
+
+                <!-- Dropdown user -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        Hello, ${currentUser}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="myprofile.html">My Profile</a></li>
+                        <li><a class="dropdown-item" href="shoppingcart.html">Shopping Cart</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </li>
+                `;
+            } else {
+                area.innerHTML = `
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+                </li>
+                `;
+            }
+        }
+
+        loadProfile();
+        loadOrders();
+        updateNavbar();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

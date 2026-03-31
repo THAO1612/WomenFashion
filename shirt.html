@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shirts</title>
+
+    <!-- Bootstrap CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #fdfbfb, #f8f9fa, #eef1f5);
+            color: #333;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* 🔷 NAVBAR */
+        .bg-custom {
+            background: linear-gradient(to right, #ffffff, #f8f9fa);
+        }
+
+        .navbar {
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar-brand {
+            color: #ff6b81 !important;
+            font-weight: bold;
+        }
+
+        .navbar-brand i {
+            color: #ff6b81;
+        }
+
+        .navbar-nav .nav-link {
+            color: #555 !important;
+            transition: 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ff6b81 !important;
+        }
+
+        /* 🛍️ CARD SẢN PHẨM */
+        .card {
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card img {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .card-img-top {
+            transition: transform 0.4s ease;
+            cursor: zoom-in;
+        }
+
+        .card-img-top:hover {
+            transform: scale(1.05);
+        }
+
+        .card-title {
+            font-weight: 600;
+        }
+
+        /* Buy now button */
+        .btn-success {
+            background: linear-gradient(135deg, #ff6b81, #ff8fa3);
+            border: none;
+            color: white;
+            font-weight: 500;
+            border-radius: 10px;
+            padding: 5px 12px;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn-outline-primary {
+            border-color: #ff6b81;
+            color: #ff6b81;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #ff6b81;
+            color: #fff;
+        }
+
+        /* 🔍 SEARCH */
+        #searchInput {
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            padding: 6px 12px;
+            transition: all 0.3s ease;
+        }
+
+        #searchInput:hover {
+            border-color: #ff6b81;
+        }
+
+        #searchInput:focus {
+            border-color: #ff6b81;
+            box-shadow: 0 0 8px rgba(255, 107, 129, 0.4);
+            outline: none;
+        }
+
+        #searchInput::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* 🔐 MODAL (LOGIN / REGISTER) */
+        .modal-content {
+            border-radius: 16px;
+        }
+
+        .modal-content input {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .modal-content input:focus {
+            border-color: #ff6b81;
+            box-shadow: 0 0 6px rgba(255, 107, 129, 0.4);
+        }
+
+        .modal-content label i {
+            color: #ff6b81;
+        }
+
+        /* 🔔 TOAST */
+        .toast {
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .toast-body {
+            font-weight: 500;
+        }
+
+        /* 🎬 ANIMATION TOAST */
+        .toast.show {
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* 📞 FOOTER */
+        footer {
+            background-color: #fff;
+            color: #888;
+            border-top: 1px solid #eee;
+        }
+
+        /* 📱 RESPONSIVE */
+        @media (max-width: 576px) {
+            .card-body {
+                padding: 1rem 0.5rem;
+            }
+        }
+
+        /* Modal Notification mua hàng */
+        #purchaseModal .modal-content {
+            background: linear-gradient(135deg, #fff0f3, #ffe3ec);
+            /* nền hồng pastel */
+            border-radius: 16px;
+            border: 1px solid #ff6b81;
+            /* viền hồng */
+            color: #333;
+        }
+
+        #purchaseModal .modal-header {
+            background: linear-gradient(135deg, #ff6b81, #ff8fa3);
+            /* header gradient hồng */
+            color: white;
+            border-bottom: none;
+        }
+
+        #purchaseModal .modal-footer .btn {
+            background: #ff6b81;
+            /* button hồng */
+            color: white;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        #purchaseModal .modal-footer .btn:hover {
+            background: #ff4757;
+            /* hover đậm hơn */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🔷 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-custom sticky-top shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a class="navbar-brand fw-bold text-uppercase" href="#">
+                <i class="bi bi-bag-heart-fill me-2"></i>The Ciu
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+                <!-- Menu trái -->
+                <ul class="navbar-nav me-3 mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link fw-semibold dropdown-toggle" href="#" id="moreMenu" role="button"
+                            data-bs-toggle="dropdown">
+                            See more
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="shirt.html">Shirt</a></li>
+                            <li><a class="dropdown-item" href="dress.html">Dress</a></li>
+                            <li><a class="dropdown-item" href="pants.html">Pants</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="shoppingcart.html">Shopping cart</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#" onclick="showContact()">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Thanh tìm kiếm ở giữa -->
+                <form class="d-flex flex-grow-1 mx-3" role="search" style="max-width: 500px;">
+                    <input class="form-control form-control-sm" type="search" id="searchInput" placeholder="Search"
+                        oninput="filterProducts()">
+                </form>
+
+                <!-- Khu vực người dùng -->
+                <ul class="navbar-nav align-items-center" id="userArea">
+                    <!-- nội dung sẽ được JS cập nhật -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Danh sách áo thun -->
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Shirt Models</h2>
+        <div class="row g-4" id="carList">
+            <!-- Mỗi áo thun là một card -->
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/Women short-sleeved flared babydoll dress.jpg" class="card-img-top"
+                        alt="Women short-sleeved flared babydoll dress" onclick="showImageModal(this)">
+                    <div class="card-body">
+                        <h5 class="card-title">Women short-sleeved flared babydoll dress</h5>
+                        <p class="card-text">Price: $11.98</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="https://theciu.vn/product/ao-babydoll-nu-tay-ngan-dang-xoe-the-c-i-u-ao-kieu-nu-babydoll-chat-to-in-hinh-trai-tim-loverly-top-mn11"
+                                target="_blank" class="btn btn-outline-primary btn-sm">Detail</a>
+                            <button class="btn btn-success btn-sm"
+                                onclick="addToCart('Women short-sleeved flared babydoll dress', 1198, 'img/Women short-sleeved flared babydoll dress.jpg')">Buy
+                                now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/Ao babydoll.jpg" class="card-img-top" alt="Babydoll shirt"
+                        onclick="showImageModal(this)">
+                    <div class="card-body">
+                        <h5 class="card-title">Babydoll shirt</h5>
+                        <p class="card-text">Price: $12,36</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="https://theciu.vn/product/ao-babydoll-nu-tay-phong-dang-suong-the-c-i-u-ao-kieu-nu-cotton-soc-basic-che-khuyet-diem-mila-babydoll-top-mn11"
+                                target="_blank" class="btn btn-outline-primary btn-sm">Detail</a>
+                            <button class="btn btn-success btn-sm"
+                                onclick="addToCart('Babydoll shirt', 12.36, 'img/Ao babydoll.jpg')">Buy now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/Women checkered blouse with collar and drawstring waist..jpg" class="card-img-top"
+                        alt="Women checkered blouse with collar and drawstring waist." onclick="showImageModal(this)">
+                    <div class="card-body">
+                        <h5 class="card-title">Women checkered blouse with collar and drawstring waist.</h5>
+                        <p class="card-text">Price: $13,12</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="https://theciu.vn/product/ao-kieu-nu-caro-co-be-phoi-day-rut-eo-evelyn-top"
+                                target="_blank" class="btn btn-outline-primary btn-sm">Detail</a>
+                            <button class="btn btn-success btn-sm"
+                                onclick="addToCart('Women checkered blouse with collar and drawstring waist.', 13.12, 'img/Women checkered blouse with collar and drawstring waist..jpg')">Buy
+                                now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/Tank Top.jpg" class="card-img-top" alt="Tank Top" onclick="showImageModal(this)">
+                    <div class="card-body">
+                        <h5 class="card-title">Tank Top</h5>
+                        <p class="card-text">Price: $7.42</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="https://theciu.vn/product/ao-tank-top-dang-om-co-vuong-the-c-i-u-orla-tank-top-c13"
+                                target="_blank" class="btn btn-outline-primary btn-sm">Detail</a>
+                            <button class="btn btn-success btn-sm"
+                                onclick="addToCart('Tank Top', 7.42, 'img/Tank Top.jpg')">Buy now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/Embroidered bow babydoll camisole top.jpg" class="card-img-top"
+                        alt="Embroidered bow babydoll camisole top" onclick="showImageModal(this)">
+                    <div class="card-body">
+                        <h5 class="card-title">Embroidered bow babydoll camisole top</h5>
+                        <p class="card-text">Price: $10.46</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="https://theciu.vn/product/ao-2-day-form-babydoll-theu-no-nhi-the-c-i-u-bowie-top"
+                                target="_blank" class="btn btn-outline-primary btn-sm">Detail</a>
+                            <button class="btn btn-success btn-sm"
+                                onclick="addToCart('Embroidered bow babydoll camisole top', 10.46, 'img/Embroidered bow babydoll camisole top.jpg')">Buy
+                                now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="img/Women blouse with lotus collar and flower pattern.jpg" class="card-img-top"
+                        alt="Women's blouse with lotus collar and flower pattern" onclick="showImageModal(this)">
+                    <div class="card-body">
+                        <h5 class="card-title">Women's blouse with lotus collar and flower pattern</h5>
+                        <p class="card-text">Price: $11.60</p>
+                        <div class="d-flex justify-content-between">
+                            <a href="https://theciu.vn/product/ao-kieu-nu-co-sen-hoa-nhi-tay-phong-chiet-eo-buoc-no-the-c-i-u-ao-nu-dang-om-nhe-nu-tinh-tender-top-mn11"
+                                target="_blank" class="btn btn-outline-primary btn-sm">Detail</a>
+                            <button class="btn btn-success btn-sm"
+                                onclick="addToCart('Women blouse with lotus collar and flower pattern', 11.60, 'img/Women blouse with lotus collar and flower pattern.jpg')">Buy
+                                now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🛒 Modal Thông báo mua hàng -->
+            <div class="modal fade" id="purchaseModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-success text-white">
+                            <h5 class="modal-title">Notification</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body text-dark" id="purchaseMessage">
+                            <!-- Nội dung sẽ thay đổi -->
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔐 Modal Đăng ký (Giao diện nâng cấp) -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form class="modal-content p-4 rounded-4 shadow-lg"
+                style="background: linear-gradient(to right, #fff0f3, #ffe4e9); color: #333;"
+                onsubmit="registerUser(event)">
+
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="bi bi-person-plus-fill me-2"></i>Register Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="registerEmail" placeholder="Email" required>
+                        <label for="registerEmail"><i class="bi bi-envelope-at-fill me-2"></i>Email</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="registerUsername" placeholder="Username" required>
+                        <label for="registerUsername"><i class="bi bi-person-circle me-2"></i>Username</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Password"
+                            required>
+                        <label for="registerPassword"><i class="bi bi-lock-fill me-2"></i>Password</label>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-dark w-100">🚀 Register Now</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- 🔐 Modal Đăng nhập (Giao diện nâng cấp) -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form class="modal-content p-4 rounded-4 shadow-lg"
+                style="background: linear-gradient(to right, #fff5f7, #ffe3ec); color: #333;"
+                onsubmit="loginUser(event)">
+
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="bi bi-box-arrow-in-right me-2"></i>Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="loginUsername" placeholder="Username" required>
+                        <label for="loginUsername"><i class="bi bi-person-circle me-2"></i>Username</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                        <label for="loginPassword"><i class="bi bi-lock-fill me-2"></i>Password</label>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0">
+                    <button type="submit" class="btn btn-info w-100 text-white fw-semibold">🔐 Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- 🔒 Modal cảnh báo chưa đăng nhập -->
+    <div class="modal fade" id="loginAlertModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-dark">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title">Login Required</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body fw-semibold">
+                    You need to login to perform this action.
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-primary" onclick="redirectToLogin()">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚠️ Modal cảnh báo tài khoản chưa đăng ký -->
+    <div class="modal fade" id="unregisteredModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-dark">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-2"></i>Account Not Registered
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    The account you entered is not registered. Please register before logging in.
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-success" onclick="redirectToRegister()">Register Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal xem ảnh lớn -->
+    <div class="modal fade" id="imageModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center p-0">
+                    <img id="modalImage" src="" class="img-fluid rounded" style="max-height: 80vh;" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📩 Modal Liên hệ -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="contactModalLabel">Contact Us</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>📧 Email: <a href="mailto:TheCiu@fashion.com">TheCiu@fashion.com</a></p>
+                    <p>📞 Hotline: <strong>0900 900 909</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Toast đăng ký thành công -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="background: linear-gradient(to right, #ff6b81, #ff8fa3);">
+        <div id="successToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold">
+                    🎉 Registration successful!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚠️ Toast cảnh báo sai mật khẩu -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="background: linear-gradient(to right, #ff4757, #ff6b81);">
+        <div id="errorToast" class="toast align-items-center text-white bg-danger border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold">
+                    ⚠ Incorrect password. Please try again!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 📞 Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        © 2026 The ciu. Hotline: 0900 900 909
+    </footer>
+
+    <!-- 🔧 JavaScript quản lý người dùng -->
+    <script>
+        let currentUser = localStorage.getItem("currentUser");
+        let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+        function updateNavbar() {
+            const area = document.getElementById("userArea");
+
+            if (currentUser) {
+                area.innerHTML = `
+                <!-- Icon Profile -->
+                <li class="nav-item me-2">
+
+                     <a class="nav-link" href="myprofile.html" title="My Profile">
+                        <i class="bi bi-person-circle fs-5"></i>
+                     </a>
+                </li>
+
+                <!-- Dropdown user -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        Hello, ${currentUser}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="myprofile.html">My Profile</a></li>
+                        <li><a class="dropdown-item" href="shoppingcart.html">Shopping Cart</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                </li>
+                `;
+            } else {
+                area.innerHTML = `
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="modal" data-bs-target="#registerModal">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+                </li>
+                `;
+            }
+        }
+
+
+        function registerUser(event) {
+            event.preventDefault();
+            const email = document.getElementById("registerEmail").value.trim();
+            const username = document.getElementById("registerUsername").value.trim();
+            const password = document.getElementById("registerPassword").value.trim();
+
+            if (users.find(u => u.username === username)) {
+                alert("Tên người dùng đã tồn tại!");
+                return;
+            }
+
+            users.push({ email, username, password });
+            localStorage.setItem("users", JSON.stringify(users));
+
+            const toast = new bootstrap.Toast(document.getElementById("successToast"));
+            toast.show();
+
+            bootstrap.Modal.getInstance(document.getElementById("registerModal")).hide();
+        }
+
+
+        function addToCart(carName, carPrice, carImage) {
+            const currentUser = localStorage.getItem("currentUser");
+
+            if (!currentUser) {
+                const loginAlertModal = new bootstrap.Modal(document.getElementById("loginAlertModal"));
+                loginAlertModal.show();
+                return;
+            }
+
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push({
+                name: carName,
+                price: carPrice,
+                image: carImage
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            document.getElementById("purchaseMessage").innerHTML = `
+    <strong>Added to cart:</strong> ${carName} <br>
+    <strong>Price:</strong> ${carPrice.toLocaleString()} USD
+  `;
+
+            const purchaseModal = new bootstrap.Modal(document.getElementById("purchaseModal"));
+            purchaseModal.show();
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+
+            const user = users.find(u => u.username === username);
+
+            if (!user) {
+                bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+                const unregisteredModal = new bootstrap.Modal(document.getElementById("unregisteredModal"));
+                unregisteredModal.show();
+                return;
+            }
+
+
+            if (user.password !== password) {
+                const toast = new bootstrap.Toast(document.getElementById("errorToast"));
+                toast.show();
+                return;
+            }
+
+
+            currentUser = username;
+            localStorage.setItem("currentUser", username);
+            updateNavbar();
+            bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+        }
+
+
+        function showImageModal(imgElement) {
+            const modalImage = document.getElementById("modalImage");
+            modalImage.src = imgElement.src;
+            new bootstrap.Modal(document.getElementById("imageModal")).show();
+        }
+
+        function showContact() {
+            const contactModal = new bootstrap.Modal(document.getElementById('contactModal'));
+            contactModal.show();
+        }
+        function redirectToLogin() {
+            const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
+            loginModal.show();
+            bootstrap.Modal.getInstance(document.getElementById("loginAlertModal")).hide();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem("currentUser");
+            updateNavbar(); // ⚠️ Cần có dòng này để cập nhật lại giao diện
+        }
+        window.addEventListener("storage", function (e) {
+            if (e.key === "currentUser") {
+                updateNavbar();  // cập nhật lại giao diện nếu có thay đổi login/logout
+            }
+        });
+        function redirectToRegister() {
+            const registerModal = new bootstrap.Modal(document.getElementById("registerModal"));
+            registerModal.show();
+            bootstrap.Modal.getInstance(document.getElementById("unregisteredModal")).hide();
+        }
+        function filterProducts() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase();
+            const products = document.querySelectorAll("#productList .col-md-4");
+            products.forEach(card => {
+                const title = card.querySelector(".card-title").innerText.toLowerCase();
+                card.style.display = title.includes(keyword) ? "" : "none";
+            });
+        }
+        updateNavbar();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
